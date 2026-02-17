@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Entregas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+
+    <!-- Tela Inicial -->
+    <div class="screen active" id="home">
+        <div class="logo">LOGO</div>
+        <div class="card">
+            <button onclick="goTo('login')">Entrar</button>
+            <button onclick="goTo('register')">Cadastre-se</button>
+            <div class="link">promo de app? clique aqui</div>
+        </div>
+    </div>
+
+    <!-- Login -->
+    <div class="screen" id="login">
+        <div class="logo">LOGO</div>
+        <div class="card">
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Senha">
+            <button onclick="goTo('menu')">Entrar</button>
+            <div class="link" onclick="goTo('home')">Voltar</div>
+        </div>
+    </div>
+
+    <!-- Cadastro -->
+    <div class="screen" id="register">
+        <div class="logo">LOGO</div>
+        <div class="card">
+            <input type="text" placeholder="Nome Completo">
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Senha">
+            <input type="password" placeholder="Confirmar Senha">
+            <button onclick="goTo('menu')">Cadastrar</button>
+            <div class="link" onclick="goTo('home')">Voltar</div>
+        </div>
+    </div>
+
+    <!-- Menu -->
+    <div class="screen" id="menu">
+        <div class="logo">LOGO</div>
+        <div class="card">
+            <div class="option" onclick="goTo('final')">Entrega Rápida</div>
+            <div class="option" onclick="goTo('final')">Agendar Entrega</div>
+            <div class="option" onclick="goTo('final')">Multi-entregas</div>
+            <div class="option" onclick="goTo('final')">Histórico de Entregas</div>
+            <div class="link" onclick="goTo('home')">Sair</div>
+        </div>
+    </div>
+
+    <!-- Tela Final -->
+    <div class="screen" id="final">
+        <div class="logo">LOGO</div>
+        <div class="card" style="height:300px;">
+            Área de Entrega
+            <button onclick="goTo('menu')">Voltar</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function goTo(screenId){
+    document.querySelectorAll('.screen').forEach(screen=>{
+        screen.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
