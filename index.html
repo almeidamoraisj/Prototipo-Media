@@ -16,7 +16,7 @@
         <div class="card">
             <button onclick="goTo('login')">Entrar</button>
             <button onclick="goTo('register')">Cadastre-se</button>
-            <div class="link">promo de app? clique aqui</div>
+            <div class="link">precisa de ajuda? </div>
         </div>
     </div>
 
@@ -48,11 +48,45 @@
     <div class="screen" id="menu">
         <div class="logo">LOGO</div>
         <div class="card">
-            <div class="option" onclick="goTo('final')">Entrega Rápida</div>
-            <div class="option" onclick="goTo('final')">Agendar Entrega</div>
-            <div class="option" onclick="goTo('final')">Multi-entregas</div>
-            <div class="option" onclick="goTo('final')">Histórico de Entregas</div>
+            <div class="option" onclick="goTo('entregaRapida')">Entrega Rápida</div>
+            <div class="option" onclick="goTo('agendarEntrega')">Agendar Entrega</div>
+            <div class="option" onclick="goTo('multiEntregas')">Multi-entregas</div>
+            <div class="option">Histórico de Entregas</div>
             <div class="link" onclick="goTo('home')">Sair</div>
+        </div>
+    </div>
+    <!-- Tela Entrega Rápida -->
+   <div class="screen" id="entregaRapida">
+    <div class="logo-er">Entrega Rápida</div>
+        <div class="card-er">
+            
+            <input id="dropoff" type="text" placeholder="Endereço de entrega">
+            <div id="map" style="height: 200px; margin:10px 0; border-radius:15px;"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d15349.547230485185!2d-52.265602099999995!3d-15.88879375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1771521469858!5m2!1spt-BR!2sbr" width="315" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <div class="price"><p><strong>R$:</strong> 0,00</p></div>
+            <button onclick="startSearch()">Confirmar Entrega</button>
+            <div class="link" onclick="goTo('menu')">Voltar</div>
+        </div>
+    </div>
+    <!-- Tela Agendar Entrega -->
+    <div class="screen" id="agendarEntrega">
+        <div class="logo">Agendar Entrega</div>
+        <div class="card">
+            <input type="text" placeholder="Endereço de coleta">
+            <input type="text" placeholder="Endereço de entrega">
+            <input type="datetime-local">
+            <button>Agendar</button>
+            <div class="link" onclick="goTo('menu')">Voltar</div>
+        </div>
+    </div>
+    <!-- Tela Multi-entregas -->
+    <div class="screen" id="multiEntregas">
+        <div class="logo">Multi-entregas</div>
+        <div class="card">
+            <input type="text" placeholder="Endereço 1">
+            <input type="text" placeholder="Endereço 2">
+            <input type="text" placeholder="Endereço 3">
+            <button>Calcular Rota</button>
+            <div class="link" onclick="goTo('menu')">Voltar</div>
         </div>
     </div>
 
@@ -64,23 +98,33 @@
             <input type="text" name="endereco" placeholder="Digite o endereço de entrega">
             <div id="teste">
                 <input type="checkbox" name="gelado">produto gelado? <br>
-                <input type="checkbox" name="gelado">produto gelado? 
+                <input type="checkbox" name="gelado">produto pago? 
                 <input type="checkbox" name="gelado">produto gelado? 
             </div>
             <button onclick="goTo('menu')">Voltar</button>
         </div>
     </div>
 
+    <div class="screen" id="buscandoEntregador">
+        <div class="logo-er">Buscando entregador...</div>
+        <div class="card">
+            <div class="loader"></div>
+            <p>Aguarde enquanto localizamos o entregador mais próximo.</p>
+        </div>
+    </div>
+
+    <div class="screen" id="entregadorAceitou">
+        <div class="logo-er">Entrega Confirmada</div>
+        <div class="card">
+        <h3>🎉 Entregador Aceitou!</h3>
+        <p>João está a caminho para coleta.</p>
+        <button onclick="goTo('menu')">Voltar ao Menu</button>
+    </div>
 </div>
 
-<script>
-function goTo(screenId){
-    document.querySelectorAll('.screen').forEach(screen=>{
-        screen.classList.remove('active');
-    });
-    document.getElementById(screenId).classList.add('active');
-}
-</script>
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
